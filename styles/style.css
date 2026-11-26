@@ -1,0 +1,115 @@
+body {
+    font-family: "Nunito", sans-serif;
+    font-weight: 400;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+container {
+    width: 80%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+    background-color: black;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+#logo-img {
+    width: 40px;
+    height: 40px;
+}
+
+#logo-name {
+    color: white;
+}
+
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    list-style: none;
+}
+
+.menu-item a {
+    color: white
+}
+
+a {
+    text-decoration: none;
+}
+
+.user-container {
+    display: flex;
+    align-items: center;
+}
+
+#user-icon {
+    width: 30px;
+    height: 30px;
+}
+
+.horizontal-line {
+    height: 1px;
+    background-color: white;
+}
+
+section {
+    background-color: black;
+    display: flex;
+    padding: 3rem;
+}
+
+#job-form {
+    display: flex;
+    gap: 2rem;
+}
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+input {
+    font-family: "Nunito", sans-serif;
+    font-weight: 400;
+    width: 5rem;
+    padding: 0.3rem;
+}
+
+.inputImage {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    border: 1px solid white;
+    padding: 0.2rem;
+}
+
+section input {
+    background-color: black;
+    color: white;
+}
+
+.vertical-line {
+    background-color: white;
+    width: 1px;
+    height: 3rem;
+}
+
+select {
+    background-color: black;
+    color: white;
+    font-family: "Nunito", sans-serif;
+    font-weight: 400;
+}

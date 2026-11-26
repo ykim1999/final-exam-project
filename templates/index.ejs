@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CareerAid</title>
+    <link rel="stylesheet" href="/style.css" type="text/css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <container>
+      <nav>
+        <div class="logo-container">
+          <img id="logo-img" src="/logo.png" />
+          <h2 id="logo-name">CareerAid</h2>
+        </div>
+        <ul class="menu-item">
+          <li><a href="#">Find job</a></li>
+          <li><a href="#">Save job</a></li>
+          <li><a href="#">Profile</a></li>
+        </ul>
+        <div class="user-container">
+          <img id="user-icon" src="/userIcon.png" />
+        </div>
+      </nav>
+
+      <div class="horizontal-line"></div>
+
+      <section>
+        <form id="job-form">
+          <div class="search-box">
+            <img src="/icon-search.png" class="inputImage" />
+            <input type="text" name="title" placeholder="Title" />
+            <div class="vertical-line"></div>
+          </div>
+
+          <div class="search-box">
+            <img src="/icon-location.png" class="inputImage" />
+            <input type="text" name="location" placeholder="Location" />
+            <div class="vertical-line"></div>
+          </div>
+
+          <div class="search-box">
+            <img src="/icon-job-type.png" class="inputImage" />
+            <select name="type">
+              <option value="fulltime">Full Time</option>
+              <option value="internship">Internship</option>
+            </select>
+            <div class="vertical-line"></div>
+          </div>
+
+          <div class="search-box">
+            <img src="/icon-distance.png" class="inputImage" />
+            <input type="text" name="distance" placeholder="Distance(km)" />
+            <div class="vertical-line"></div>
+          </div>
+        </form>
+      </section>
+    </container>
+  </body>
+</html>
