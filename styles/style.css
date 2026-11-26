@@ -6,7 +6,7 @@ body {
     align-items: center;
 }
 
-container {
+.container {
     width: 80%;
 }
 
@@ -71,6 +71,7 @@ section {
 
 #job-form {
     display: flex;
+    align-items: end;
     gap: 2rem;
 }
 
@@ -112,4 +113,18 @@ select {
     color: white;
     font-family: "Nunito", sans-serif;
     font-weight: 400;
+}
+
+.button-container {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+#search-button {
+    border-radius: 20px;
+    width: 7rem;
+    padding: 10px;
 }
