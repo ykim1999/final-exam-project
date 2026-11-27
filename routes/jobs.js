@@ -1,0 +1,33 @@
+const express = require("express");
+const router = express.Router();
+
+router.get("/", async (req, res) => {
+  const { title, location, type, distance } = req.query;
+
+  try {
+    const { data } = await axios.get(
+      "https://indeed12.p.rapidapi.com/jobs/search",
+      {
+        params: {
+          query: title,
+          location: location,
+          radius: distance,
+          job_type: type,
+        },
+        headers: {
+          "x-rapidapi-key":
+            "6590d52e1dmsh293fafc79084957p14f453jsnbf5e80386a6b",
+          "x-rapidapi-host": "indeed12.p.rapidapi.com",
+        },
+      }
+    );
+
+    const variables = {
+      jobs: data.hits,
+    };
+
+    res.render("index", variables);
+  } catch (error) {
+    console.error(error);
+  }
+});

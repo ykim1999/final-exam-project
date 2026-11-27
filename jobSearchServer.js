@@ -11,11 +11,14 @@ require("dotenv").config({
 const { MongoClient, ServerApiVersion } = require("mongodb");
 const app = express();
 
+const jobs = require("./routes/jobs");
+
 app.set("view engine", "ejs");
 app.set("views", path.resolve(__dirname, "templates"));
 app.use(bodyParser.urlencoded({ extended: false }));
-
 app.use(express.static("styles"));
+
+app.use("/jobs", jobs);
 
 app.get("/", (req, res) => {
   res.render("index", { jobs: null });
