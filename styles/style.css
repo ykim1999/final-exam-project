@@ -128,3 +128,16 @@ select {
     width: 7rem;
     padding: 10px;
 }
+
+#mainTitle {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+#sizeSearch {
+    font-size: 1em;
+    border-radius: 50%;
+    border: 1px solid black;
+    padding: 5px;
+}
