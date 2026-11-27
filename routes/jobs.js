@@ -29,6 +29,7 @@ router.post("/", async (req, res) => {
 
     const variables = {
       jobs: data.hits,
+      size: data.hits.length,
     };
 
     res.render("index", variables);
