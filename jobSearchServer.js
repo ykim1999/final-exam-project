@@ -18,7 +18,7 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use(express.static("styles"));
 
 app.get("/", (req, res) => {
-  res.render("index");
+  res.render("index", { jobs: null });
 });
 
 app.get("/test", async (req, res) => {

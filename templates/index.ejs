@@ -72,40 +72,22 @@
           <span id="sizeSearch">10</span>
         </div>
 
+        <% if (jobs) { %>
         <div class="grid-container">
+          <% jobs.forEach((job) => { %>
           <div class="job-card">
-            <p>Company</p>
-            <h2>Title</h2>
-            <p>Location</p>
+            <p><%= job.company_name %></p>
+            <h2><%= job.title %></h2>
+            <p><%= job.location %></p>
 
             <div class="job-button">
               <a href="#" id="detail-button">Details</a>
               <form><input type="submit" value="Save" id="save-button" /></form>
             </div>
           </div>
-
-          <div class="job-card">
-            <p>Company</p>
-            <h2>Title</h2>
-            <p>Location</p>
-
-            <div class="job-button">
-              <a href="#" id="detail-button">Details</a>
-              <form><input type="submit" value="Save" id="save-button" /></form>
-            </div>
-          </div>
-
-          <div class="job-card">
-            <p>Company</p>
-            <h2>Title</h2>
-            <p>Location</p>
-
-            <div class="job-button">
-              <a href="#" id="detail-button">Details</a>
-              <form action="#" method="post"><input type="submit" value="Save" id="save-button" /></form>
-            </div>
-          </div>
+          <% }) %>
         </div>
+        <% } %>
       </main>
     </div>
   </body>
