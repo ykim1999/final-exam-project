@@ -21,7 +21,7 @@ app.get("/", (req, res) => {
   res.render("index");
 });
 
-/* app.get("/test", async (req, res) => {
+app.get("/test", async (req, res) => {
   try {
     const { data } = await axios.get(
       "https://indeed12.p.rapidapi.com/jobs/search",
@@ -51,7 +51,7 @@ app.get("/", (req, res) => {
       error.response?.data ?? error.message
     );
   }
-});*/
+});
 
 console.log(`Web server started and running at http://localhost:3000`);
 app.listen(3000);
