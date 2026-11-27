@@ -43,7 +43,7 @@ router.get("/:id", async (req, res) => {
 
   try {
     const { data } = await axios.get(
-      `https://indeed12.p.rapidapi.com/jobs/search/${id}`,
+      `https://indeed12.p.rapidapi.com/job/${id}`,
       {
         headers: {
           "x-rapidapi-key":
@@ -54,11 +54,12 @@ router.get("/:id", async (req, res) => {
     );
 
     const variables = {
-      job: data
-      
+      job: data,
     };
 
-    res.render("index", variables);
+    res.json(data);
+
+    // res.render("job", variables);
   } catch (error) {
     console.error(error);
   }
