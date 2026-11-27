@@ -38,4 +38,30 @@ router.post("/", async (req, res) => {
   }
 });
 
+router.get("/:id", async (req, res) => {
+  const id = req.params.id;
+
+  try {
+    const { data } = await axios.get(
+      `https://indeed12.p.rapidapi.com/jobs/search/${id}`,
+      {
+        headers: {
+          "x-rapidapi-key":
+            "6590d52e1dmsh293fafc79084957p14f453jsnbf5e80386a6b",
+          "x-rapidapi-host": "indeed12.p.rapidapi.com",
+        },
+      }
+    );
+
+    const variables = {
+      job: data
+      
+    };
+
+    res.render("index", variables);
+  } catch (error) {
+    console.error(error);
+  }
+});
+
 module.exports = router;
