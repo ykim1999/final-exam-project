@@ -1,8 +1,9 @@
 const express = require("express");
+const axios = require("axios");
 const router = express.Router();
 
-router.get("/", async (req, res) => {
-  const { title, location, type, distance } = req.query;
+router.post("/", async (req, res) => {
+  const { title, location, type, distance } = req.body;
 
   try {
     const { data } = await axios.get(
@@ -31,3 +32,5 @@ router.get("/", async (req, res) => {
     console.error(error);
   }
 });
+
+module.exports = router;

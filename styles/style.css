@@ -144,8 +144,9 @@ select {
 
 .grid-container {
     display: grid;
-    grid-template-columns: auto auto auto;
+    grid-template-columns: 33% 33% 33%;
     column-gap: 2rem;
+    row-gap: 2rem;
 }
 
 .job-card {
