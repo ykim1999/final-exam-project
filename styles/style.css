@@ -159,3 +159,14 @@ select {
     justify-content: space-between;
     align-items: center;
 }
+
+#detail-button {
+    background-color: black;
+    color: white;
+    padding: 0.5rem;
+    border-radius: 25px;
+}
+
+#save-button {
+    border-radius: 25px;
+}
