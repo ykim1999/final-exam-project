@@ -54,12 +54,19 @@ router.get("/:id", async (req, res) => {
     );
 
     const variables = {
-      job: data,
+      logo_url: data.company.logo_url,
+      company: data.company.name,
+      title: data.job_title,
+      location: data.location,
+      apply_link: data.company.indeed_absolute_link,
+      job_type: data.job_type,
+      min_salary: data.salary.min,
+      max_salary: data.salary.max,
+      creation_date: data.creation_date,
+      description: data.description
     };
 
-    res.json(data);
-
-    // res.render("job", variables);
+    res.render("job", variables);
   } catch (error) {
     console.error(error);
   }
