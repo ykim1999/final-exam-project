@@ -32,17 +32,17 @@
       <main class="main-container">
         <div class="job-overview">
           <div class="title-logo">
-            <img id="company-logo" src="#" />
-            <h2>Company</h2>
+            <img id="company-logo" src="<%= logo_url %>" />
+            <h2><%= company %></h2>
           </div>
-          <h1>Job Title</h1>
+          <h1><%= title %></h1>
           <div class="detail-location">
             <img src="/icon-location.png" />
-            <h2>Location</h2>
+            <h2><%= location %></h2>
           </div>
 
           <div class="apply-save-button">
-            <a href="#" id="apply-button">Apply</a>
+            <a href="<%= apply_link %>" id="apply-button">Apply</a>
             <form><input type="submit" value="Save" id="save-button" /></form>
           </div>
         </div>
@@ -52,25 +52,28 @@
 
           <div class="employment-detail">
             <p>Employment Type</p>
-            <strong><p>Full-time</p></strong>
+            <strong><p><%= job_type %></p></strong>
           </div>
 
           <hr />
 
           <div class="employment-detail">
+            <p>Salary</p>
+            <strong><p>$<%= min_salary %> - $<%= max_salary %></p></strong>
+          </div>
+
+          <hr>
+
+          <div class="employment-detail">
             <p>Posted</p>
-            <strong><p>Just Posted</p></strong>
+            <strong><p><%= creation_date %></p></strong>
           </div>
 
           <hr />
 
           <h3>Description</h3>
           <p>
-            lorem ipsum dolor sit amet consectetur adipiscing elit placeat
-            mollit omnis animi fuga qui voluptas tempore sunt aliqua deserunt
-            dignissimos cum iusto optio rerum omnis nisi optio tempore sunt
-            laborum soluta imperdiet quo optio sint elit consectetur id in harum
-            molestias eum illum et sunt vel quo ut ad nisi
+            <%= description %>
           </p>
         </div>
       </main>
