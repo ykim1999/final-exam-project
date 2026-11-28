@@ -186,6 +186,7 @@ select {
     border: 1px solid darkgray;
     border-radius: 25px;
     padding: 2rem;
+    margin-bottom: 2rem;
 }
 
 .title-logo {
@@ -232,4 +233,10 @@ select {
 
 .apply-save-button input {
     background-color: lightgray;
+}
+
+.employment-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
