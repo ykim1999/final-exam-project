@@ -175,3 +175,61 @@ select {
 #save-button {
     border-radius: 25px;
 }
+
+/* job.ejs style  */
+
+.main-container {
+    margin-top: 3rem;
+}
+
+.job-overview {
+    border: 1px solid darkgray;
+    border-radius: 25px;
+    padding: 2rem;
+}
+
+.title-logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#company-logo {
+    height: 3rem;
+    width: 3rem;
+}
+
+.job-overview h1 {
+    margin-bottom: 0;
+}
+
+.detail-location {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.detail-location img {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.apply-save-button {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+#apply-button {
+    background-color: lightgray;
+    border-radius: 25px;
+    border: 1px solid black;
+    color: black;
+    width: 5rem;
+    text-align: center;
+    padding: 0.2rem;
+}
+
+.apply-save-button input {
+    background-color: lightgray;
+}

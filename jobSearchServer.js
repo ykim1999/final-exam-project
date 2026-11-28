@@ -24,6 +24,10 @@ app.get("/", (req, res) => {
   res.render("index", { jobs: null, size: 0 });
 });
 
+app.get("/test", (req, res) => {
+  res.render("job");
+});
+
 /* app.get("/test", async (req, res) => {
   try {
     const { data } = await axios.get(

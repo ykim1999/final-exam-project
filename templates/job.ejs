@@ -3,7 +3,50 @@
   <head>
     <title>CareerAid</title>
     <meta charset="utf-8" />
+    <link rel="stylesheet" href="/style.css" type="text/css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
   </head>
 
-  <body></body>
+  <body>
+    <div class="container">
+      <nav>
+        <div class="logo-container">
+          <img id="logo-img" src="/logo.png" />
+          <h2 id="logo-name">CareerAid</h2>
+        </div>
+        <ul class="menu-item">
+          <li><a href="#">Find job</a></li>
+          <li><a href="#">Save job</a></li>
+          <li><a href="#">Profile</a></li>
+        </ul>
+        <div class="user-container">
+          <img id="user-icon" src="/userIcon.png" />
+        </div>
+      </nav>
+
+      <main class="main-container">
+        <div class="job-overview">
+          <div class="title-logo">
+            <img id="company-logo" src="#" />
+            <h2>Company</h2>
+          </div>
+          <h1>Job Title</h1>
+          <div class="detail-location">
+            <img src="/icon-location.png" />
+            <h2>Location</h2>
+          </div>
+
+          <div class="apply-save-button">
+            <a href="#" id="apply-button">Apply</a>
+            <form><input type="submit" value="Save" id="save-button" /></form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
 </html>
