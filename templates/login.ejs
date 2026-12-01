@@ -19,22 +19,22 @@
         <h2>Welcome Back to CareerAid</h2>
       </header>
 
-      <form>
+      <form action="/login" method="post">
         <div class="email-container">
-            <label for="email">Email Address</label>
-            <input required type="email" name="email" id="email">
+          <label for="email">Email Address</label>
+          <input required type="email" name="email" id="email" />
         </div>
 
         <div class="password-container">
-            <label for="password">Password</label>
-            <input required type="text" name="password" id="password">
+          <label for="password">Password</label>
+          <input required type="text" name="password" id="password" />
         </div>
 
-        <input type="submit" id="auth-button" value="Login">
+        <input type="submit" id="auth-button" value="Login" />
 
         <div class="ask-signup">
-            <p>Don't have an account?</p>
-            <strong><a href="/signup">Sign Up</a></strong>
+          <p>Don't have an account?</p>
+          <strong><a href="/signup">Sign Up</a></strong>
         </div>
       </form>
     </div>
