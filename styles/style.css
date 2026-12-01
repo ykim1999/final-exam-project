@@ -288,3 +288,9 @@ select {
     margin-top: 2rem;
     text-align: center;
 }
+
+.signup-form {
+    margin-top: 2rem;
+    padding-left: 7rem;
+    padding-right: 7rem;
+}
