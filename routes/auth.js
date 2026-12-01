@@ -16,10 +16,10 @@ const uri = process.env.MONGO_CONNECTION_STRING;
 const User = require("../model/User");
 
 router.get("/login", (req, res) => {
-  if (req.session.username) {
+  if (req.session.user) {
     res.redirect("/jobs");
   } else {
-    res.redirect("login");
+    res.render("login");
   }
 });
 
@@ -31,7 +31,7 @@ router.post("/login", async (req, res) => {
     let errorMessage = "Wrong Email Address or Password";
     const user = await User.findOne(filter);
 
-    if (!user && !verifyPassword(req.body.password, user.password)) {
+    if (!user && !verifyPassword(req.body.password, user?.password)) {
       alert(errorMessage);
     } else {
       (req.session.user = user.username), (req.session.jobs = []);
@@ -47,7 +47,11 @@ router.post("/login", async (req, res) => {
 });
 
 router.get("/signup", (req, res) => {
-  res.render("signup");
+  if (req.session.user) {
+    res.redirect("/jobs");
+  } else {
+    res.render("signup");
+  }
 });
 
 router.post("/signup", async (req, res) => {
@@ -79,6 +83,10 @@ const getHashedPassword = (password, saltRounds) => {
 };
 
 const verifyPassword = (password, hashed) => {
+  if (!hashed) {
+    return false;
+  }
+
   return bcrypt.compareSync(password, hashed);
 };
 
