@@ -8,11 +8,11 @@ const bcrypt = require("bcrypt");
 const saltRounds = 10;
 
 require("dotenv").config({
-  path: path.resolve(__dirname, "mycredentials/.env"),
+  path: path.resolve(__dirname, "../credentials/.env"),
 });
 
 const uri = process.env.MONGO_CONNECTION_STRING;
-
+console.log(uri);
 const User = require("../model/User");
 
 router.get("/login", (req, res) => {
@@ -30,7 +30,7 @@ router.post("/signup", async (req, res) => {
     await mongoose.connect(uri);
     await User.create({
       username: req.body.username,
-      email: email,
+      email: req.body.email,
       password: getHashedPassword(req.body.password, saltRounds),
       university: req.body.university,
       major: req.body.major,
