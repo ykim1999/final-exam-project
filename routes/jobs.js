@@ -3,7 +3,7 @@ const axios = require("axios");
 const router = express.Router();
 
 router.get("/", (req, res) => {
-  res.redirect("/");
+  res.render("index", { jobs: null, size: 0 });
 });
 
 router.post("/", async (req, res) => {
@@ -63,7 +63,7 @@ router.get("/:id", async (req, res) => {
       min_salary: data.salary.min,
       max_salary: data.salary.max,
       creation_date: data.creation_date,
-      description: data.description
+      description: data.description,
     };
 
     res.render("job", variables);

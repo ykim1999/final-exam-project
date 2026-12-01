@@ -21,11 +21,7 @@ app.use(express.static("styles"));
 app.use("/jobs", jobs);
 
 app.get("/", (req, res) => {
-  res.render("index", { jobs: null, size: 0 });
-});
-
-app.get("/test", (req, res) => {
-  res.render("job");
+  res.redirect("/jobs");
 });
 
 /* app.get("/test", async (req, res) => {
