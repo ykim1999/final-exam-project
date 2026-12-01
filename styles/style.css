@@ -294,3 +294,7 @@ select {
     padding-left: 7rem;
     padding-right: 7rem;
 }
+
+#error-message {
+    color: red;
+}

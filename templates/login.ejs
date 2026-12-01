@@ -27,8 +27,10 @@
 
         <div class="password-container">
           <label for="password">Password</label>
-          <input required type="text" name="password" id="password" />
+          <input required type="password" name="password" id="password" />
         </div>
+
+        <strong><p id="error-message"><%= errorMessage %></p></strong>
 
         <input type="submit" id="auth-button" value="Login" />
 

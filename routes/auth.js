@@ -19,7 +19,7 @@ router.get("/login", (req, res) => {
   if (req.session.user) {
     res.redirect("/jobs");
   } else {
-    res.render("login");
+    res.render("login", {errorMessage: ""});
   }
 });
 
@@ -32,7 +32,11 @@ router.post("/login", async (req, res) => {
     const user = await User.findOne(filter);
 
     if (!user && !verifyPassword(req.body.password, user?.password)) {
-      alert(errorMessage);
+      const variable = {
+        errorMessage: "WRONG: Email Address or Password",
+      };
+
+      res.render("login", variable);
     } else {
       (req.session.user = user.username), (req.session.jobs = []);
       req.session.save();
@@ -85,9 +89,9 @@ const getHashedPassword = (password, saltRounds) => {
 const verifyPassword = (password, hashed) => {
   if (!hashed) {
     return false;
+  } else {
+    return bcrypt.compareSync(password, hashed);
   }
-
-  return bcrypt.compareSync(password, hashed);
 };
 
 module.exports = router;
