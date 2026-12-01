@@ -4,6 +4,8 @@ const express = require("express");
 const router = express.Router();
 const path = require("path");
 const mongoose = require("mongoose");
+const bcrypt = require("bcrypt");
+const saltRounds = 10;
 
 require("dotenv").config({
   path: path.resolve(__dirname, "mycredentials/.env"),
@@ -11,17 +13,43 @@ require("dotenv").config({
 
 const uri = process.env.MONGO_CONNECTION_STRING;
 
+const User = require("../model/User");
 
 router.get("/login", (req, res) => {
   res.render("login");
 });
 
-router.post("/login", async (req, res) => {
-
-});
+router.post("/login", async (req, res) => {});
 
 router.get("/signup", (req, res) => {
   res.render("signup");
 });
+
+router.post("/signup", async (req, res) => {
+  try {
+    await mongoose.connect(uri);
+    await User.create({
+      username: req.body.username,
+      email: email,
+      password: getHashedPassword(req.body.password, saltRounds),
+      university: req.body.university,
+      major: req.body.major,
+    });
+  } catch (err) {
+    console.error(err);
+  } finally {
+    mongoose.disconnect();
+  }
+});
+
+const getHashedPassword = (password, saltRounds) => {
+  const salt = bcrypt.genSaltSync(saltRounds);
+  console.log(`Salt value: ${salt}`);
+  return bcrypt.hashSync(password, salt);
+};
+
+const verifyPassword = (password, hashed) => {
+  return bcrypt.compareSync(password, hashed);
+};
 
 module.exports = router;

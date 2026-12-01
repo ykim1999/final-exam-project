@@ -3,12 +3,6 @@
 const express = require("express");
 const path = require("path");
 const bodyParser = require("body-parser");
-
-
-require("dotenv").config({
-  path: path.resolve(__dirname, "credentials/.env"),
-});
-const { MongoClient, ServerApiVersion } = require("mongodb");
 const app = express();
 
 const jobs = require("./routes/jobs");
