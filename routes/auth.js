@@ -16,7 +16,11 @@ const uri = process.env.MONGO_CONNECTION_STRING;
 const User = require("../model/User");
 
 router.get("/login", (req, res) => {
-  res.render("login");
+  if (req.session.username) {
+    res.redirect("/jobs");
+  } else {
+    res.redirect("login");
+  }
 });
 
 router.post("/login", async (req, res) => {
