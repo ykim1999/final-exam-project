@@ -240,3 +240,16 @@ select {
     justify-content: space-between;
     align-items: center;
 }
+
+/* login.ejs style */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-form {
+    width: 50%;
+    height: 50%;
+    background-color: lightgray;
+}

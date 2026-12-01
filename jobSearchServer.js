@@ -12,12 +12,14 @@ const { MongoClient, ServerApiVersion } = require("mongodb");
 const app = express();
 
 const jobs = require("./routes/jobs");
+const auth = require("./routes/auth");
 
 app.set("view engine", "ejs");
 app.set("views", path.resolve(__dirname, "templates"));
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(express.static("styles"));
 
+app.use("/", auth);
 app.use("/jobs", jobs);
 
 app.get("/", (req, res) => {
