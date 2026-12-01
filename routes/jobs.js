@@ -3,7 +3,20 @@ const axios = require("axios");
 const router = express.Router();
 
 router.get("/", (req, res) => {
-  res.render("index", { jobs: null, size: 0 });
+  if (req.session.user) {
+    if (req.session.jobs.length === 0) {
+      res.render("index", { jobs: null, size: 0 });
+    } else {
+      const variables = {
+        jobs: req.session.jobs,
+        size: req.session.jobs.length,
+      };
+
+      res.render("index", variables);
+    }
+  } else {
+    res.redirect("/login"); // If the user does not login, redirect to login page
+  }
 });
 
 router.post("/", async (req, res) => {

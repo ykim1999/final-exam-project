@@ -5,6 +5,9 @@ const router = express.Router();
 const path = require("path");
 const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
+const session = require("express-session");
+const cookieParser = require("cookie-parser");
+
 const saltRounds = 10;
 
 require("dotenv").config({
@@ -12,8 +15,16 @@ require("dotenv").config({
 });
 
 const uri = process.env.MONGO_CONNECTION_STRING;
-console.log(uri);
 const User = require("../model/User");
+
+app.use(cookieParser());
+app.use(
+  session({
+    resave: true,
+    saveUninitialized: false,
+    secret: process.env.SECRET_STRING, // use .env for secret string
+  })
+);
 
 router.get("/login", (req, res) => {
   res.render("login");
@@ -35,6 +46,13 @@ router.post("/signup", async (req, res) => {
       university: req.body.university,
       major: req.body.major,
     });
+
+    req.session.user = req.body.username;
+    req.session.jobs = [];
+    req.session.save();
+
+    res.redirect("/jobs");
+
   } catch (err) {
     console.error(err);
   } finally {
@@ -44,7 +62,6 @@ router.post("/signup", async (req, res) => {
 
 const getHashedPassword = (password, saltRounds) => {
   const salt = bcrypt.genSaltSync(saltRounds);
-  console.log(`Salt value: ${salt}`);
   return bcrypt.hashSync(password, salt);
 };
 
