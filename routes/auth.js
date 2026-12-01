@@ -19,7 +19,28 @@ router.get("/login", (req, res) => {
   res.render("login");
 });
 
-router.post("/login", async (req, res) => {});
+router.post("/login", async (req, res) => {
+  try {
+    await mongoose.connect(uri);
+    let filter = { email: req.body.email };
+
+    let errorMessage = "Wrong Email Address or Password";
+    const user = await User.findOne(filter);
+
+    if (!user && !verifyPassword(req.body.password, user.password)) {
+      alert(errorMessage);
+    } else {
+      (req.session.user = user.username), (req.session.jobs = []);
+      req.session.save();
+
+      res.redirect("/jobs");
+    }
+  } catch (err) {
+    console.error(err);
+  } finally {
+    mongoose.disconnect();
+  }
+});
 
 router.get("/signup", (req, res) => {
   res.render("signup");
