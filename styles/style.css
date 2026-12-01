@@ -242,14 +242,47 @@ select {
 }
 
 /* login.ejs style */
-.auth-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.auth-form {
+    margin-top: 10rem;
+    padding: 5rem;
+    background-color: lightgray;
+    border-radius: 25px;
 }
 
-.auth-form {
-    width: 50%;
-    height: 50%;
-    background-color: lightgray;
+.auth-header {
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.auth-header img {
+    width: 5rem;
+    height: 5rem;
+}
+
+.email-container, .password-container {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.password-container {
+    margin-top: 1rem;
+}
+
+#email, #password, #auth-button {
+    width: 100%;
+}
+
+#auth-button {
+    margin-top: 2rem;
+    border-radius: 25px;
+}
+
+.ask-signup {
+    margin-top: 2rem;
+    text-align: center;
 }

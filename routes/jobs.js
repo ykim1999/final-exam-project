@@ -54,7 +54,7 @@ router.get("/:id", async (req, res) => {
     );
 
     const variables = {
-      logo_url: data.company.logo_url,
+      logo_url: data.company.logo_url ?? "",
       company: data.company.name,
       title: data.job_title,
       location: data.location,
