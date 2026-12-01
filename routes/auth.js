@@ -5,8 +5,6 @@ const router = express.Router();
 const path = require("path");
 const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
-const session = require("express-session");
-const cookieParser = require("cookie-parser");
 
 const saltRounds = 10;
 
@@ -16,15 +14,6 @@ require("dotenv").config({
 
 const uri = process.env.MONGO_CONNECTION_STRING;
 const User = require("../model/User");
-
-app.use(cookieParser());
-app.use(
-  session({
-    resave: true,
-    saveUninitialized: false,
-    secret: process.env.SECRET_STRING, // use .env for secret string
-  })
-);
 
 router.get("/login", (req, res) => {
   res.render("login");
@@ -52,7 +41,6 @@ router.post("/signup", async (req, res) => {
     req.session.save();
 
     res.redirect("/jobs");
-
   } catch (err) {
     console.error(err);
   } finally {

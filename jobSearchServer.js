@@ -3,6 +3,8 @@
 const express = require("express");
 const path = require("path");
 const bodyParser = require("body-parser");
+const session = require("express-session");
+const cookieParser = require("cookie-parser");
 const app = express();
 
 const jobs = require("./routes/jobs");
@@ -12,6 +14,14 @@ app.set("view engine", "ejs");
 app.set("views", path.resolve(__dirname, "templates"));
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(express.static("styles"));
+app.use(cookieParser());
+app.use(
+  session({
+    resave: true,
+    saveUninitialized: false,
+    secret: process.env.SECRET_STRING, // use .env for secret string
+  })
+);
 
 app.use("/", auth);
 app.use("/jobs", jobs);
