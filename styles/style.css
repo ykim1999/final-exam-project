@@ -243,7 +243,7 @@ select {
 
 /* login.ejs style */
 .auth-form {
-    margin-top: 10rem;
+    margin-top: 7rem;
     padding: 5rem;
     background-color: lightgray;
     border-radius: 25px;
@@ -262,7 +262,8 @@ select {
     height: 5rem;
 }
 
-.email-container, .password-container {
+.email-container, .password-container,
+.username-container, .university-container, .major-container {
     display: flex;
     justify-content: center;
     flex-direction: column;
@@ -271,9 +272,10 @@ select {
 
 .password-container {
     margin-top: 1rem;
+    margin-bottom: 1rem;
 }
 
-#email, #password, #auth-button {
+#email, #password, #auth-button, #username, #university, #major {
     width: 100%;
 }
 
