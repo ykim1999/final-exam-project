@@ -52,36 +52,39 @@ router.post("/", async (req, res) => {
 });
 
 router.get("/:id", async (req, res) => {
-  const id = req.params.id;
+  if (req.session.user === undefined) {
+    res.redirect("/login");
+  } else {
+    const id = req.params.id;
+    try {
+      const { data } = await axios.get(
+        `https://indeed12.p.rapidapi.com/job/${id}`,
+        {
+          headers: {
+            "x-rapidapi-key":
+              "6590d52e1dmsh293fafc79084957p14f453jsnbf5e80386a6b",
+            "x-rapidapi-host": "indeed12.p.rapidapi.com",
+          },
+        }
+      );
 
-  try {
-    const { data } = await axios.get(
-      `https://indeed12.p.rapidapi.com/job/${id}`,
-      {
-        headers: {
-          "x-rapidapi-key":
-            "6590d52e1dmsh293fafc79084957p14f453jsnbf5e80386a6b",
-          "x-rapidapi-host": "indeed12.p.rapidapi.com",
-        },
-      }
-    );
+      const variables = {
+        logo_url: data.company.logo_url ?? "",
+        company: data.company.name,
+        title: data.job_title,
+        location: data.location,
+        apply_link: data.company.indeed_absolute_link,
+        job_type: data.job_type,
+        min_salary: data.salary.min,
+        max_salary: data.salary.max,
+        creation_date: data.creation_date,
+        description: data.description,
+      };
 
-    const variables = {
-      logo_url: data.company.logo_url ?? "",
-      company: data.company.name,
-      title: data.job_title,
-      location: data.location,
-      apply_link: data.company.indeed_absolute_link,
-      job_type: data.job_type,
-      min_salary: data.salary.min,
-      max_salary: data.salary.max,
-      creation_date: data.creation_date,
-      description: data.description,
-    };
-
-    res.render("job", variables);
-  } catch (error) {
-    console.error(error);
+      res.render("job", variables);
+    } catch (error) {
+      console.error(error);
+    }
   }
 });
 

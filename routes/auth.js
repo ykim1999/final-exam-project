@@ -19,7 +19,7 @@ router.get("/login", (req, res) => {
   if (req.session.user) {
     res.redirect("/jobs");
   } else {
-    res.render("login", {errorMessage: ""});
+    res.render("login", { errorMessage: "" });
   }
 });
 
@@ -27,10 +27,9 @@ router.post("/login", async (req, res) => {
   try {
     await mongoose.connect(uri);
     let filter = { email: req.body.email };
-
-    let errorMessage = "Wrong Email Address or Password";
     const user = await User.findOne(filter);
 
+    // If invalid email address, password, or both
     if (!user && !verifyPassword(req.body.password, user?.password)) {
       const variable = {
         errorMessage: "WRONG: Email Address or Password",
@@ -38,7 +37,8 @@ router.post("/login", async (req, res) => {
 
       res.render("login", variable);
     } else {
-      (req.session.user = user.username), (req.session.jobs = []);
+      req.session.user = user.username;
+      req.session.jobs = [];
       req.session.save();
 
       res.redirect("/jobs");
