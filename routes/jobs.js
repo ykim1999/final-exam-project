@@ -45,6 +45,8 @@ router.post("/", async (req, res) => {
       size: data.hits.length,
     };
 
+    req.session.jobs = [...data.hits];
+
     res.render("index", variables);
   } catch (error) {
     console.error(error);

@@ -39,6 +39,7 @@ router.post("/login", async (req, res) => {
     } else {
       req.session.user = user.username;
       req.session.jobs = [];
+      req.session.savedJobs = [];
       req.session.save();
 
       res.redirect("/jobs");
@@ -71,6 +72,8 @@ router.post("/signup", async (req, res) => {
 
     req.session.user = req.body.username;
     req.session.jobs = [];
+    req.session.savedJobs = [];
+
     req.session.save();
 
     res.redirect("/jobs");
