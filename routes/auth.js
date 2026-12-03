@@ -99,15 +99,25 @@ router.post("/saved", async (req, res) => {
       }
     );
 
-    const savedJob = {
-      id: id,
-      company_name: data.company.name,
-      title: data.job_title,
-      location: data.location,
-    };
+    let isDuplicate = false;
 
-    // Store into the session
-    req.session.savedJobs.push(savedJob);
+    req.session.savedJobs.forEach((job) => {
+      if (id === job.id) {
+        isDuplicate = true;
+      }
+    });
+
+    if (!isDuplicate) {
+      const savedJob = {
+        id: id,
+        company_name: data.company.name,
+        title: data.job_title,
+        location: data.location,
+      };
+
+      // Store into the session
+      req.session.savedJobs.push(savedJob);
+    }
 
     res.redirect("/jobs");
   } catch (error) {
