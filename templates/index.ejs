@@ -82,7 +82,7 @@
 
             <div class="job-button">
               <a href="/jobs/<%= job.id %>" id="detail-button">Details</a>
-              <form action="/jobs/saved" method="post">
+              <form action="/saved" method="post">
                 <input type="hidden" value="<%= job.id %>" name="job_id" />
                 <input type="submit" value="Save" id="save-button" />
               </form>
