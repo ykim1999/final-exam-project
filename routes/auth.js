@@ -84,6 +84,45 @@ router.post("/signup", async (req, res) => {
   }
 });
 
+router.post("/saved", async (req, res) => {
+  const id = req.body.job_id;
+  try {
+    const { data } = await axios.get(
+      `https://indeed12.p.rapidapi.com/job/${id}`,
+      {
+        headers: {
+          "x-rapidapi-key":
+            "6590d52e1dmsh293fafc79084957p14f453jsnbf5e80386a6b",
+          "x-rapidapi-host": "indeed12.p.rapidapi.com",
+        },
+      }
+    );
+
+    const savedJob = {
+      id: id,
+      company_name: data.company.name,
+      title: data.job_title,
+      location: data.location,
+    };
+
+    // Store into the session
+    req.session.savedJobs.push(savedJob);
+
+    res.redirect("/jobs");
+  } catch (error) {
+    console.error(error);
+  }
+});
+
+router.get("/saved", (req, res) => {
+  const variables = {
+    jobs: req.session.savedJobs,
+    size: req.session.savedJobs.length,
+  };
+
+  res.render("saveJob", variables);
+});
+
 const getHashedPassword = (password, saltRounds) => {
   const salt = bcrypt.genSaltSync(saltRounds);
   return bcrypt.hashSync(password, salt);
