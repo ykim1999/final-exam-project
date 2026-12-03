@@ -116,12 +116,16 @@ router.post("/saved", async (req, res) => {
 });
 
 router.get("/saved", (req, res) => {
-  const variables = {
-    jobs: req.session.savedJobs,
-    size: req.session.savedJobs.length,
-  };
+  if (req.session.user === undefined) {
+    res.redirect("/login");
+  } else {
+    const variables = {
+      jobs: req.session.savedJobs,
+      size: req.session.savedJobs.length,
+    };
 
-  res.render("saveJob", variables);
+    res.render("saveJob", variables);
+  }
 });
 
 const getHashedPassword = (password, saltRounds) => {
