@@ -52,7 +52,7 @@
 
           <div class="search-box">
             <img src="/icon-job-type.png" class="inputImage" />
-            <select required="type">
+            <select require name="type">
               <option value="fulltime">Full Time</option>
               <option value="internship">Internship</option>
             </select>
@@ -61,12 +61,15 @@
 
           <div class="search-box">
             <img src="/icon-distance.png" class="inputImage" />
-            <input
-              required
-              type="text"
-              name="distance"
-              placeholder="Distance(km)"
-            />
+            <select required name="distance">
+              <option value="0">0km</option>
+              <option value="5">5km</option>
+              <option value="10">10km</option>
+              <option value="15">15km</option>
+              <option value="25">25km</option>
+              <option value="50">50km</option>
+              <option value="100">100km</option>
+            </select>
             <div class="vertical-line"></div>
           </div>
 
