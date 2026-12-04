@@ -35,19 +35,24 @@
         <form id="job-form" action="/jobs" method="post">
           <div class="search-box">
             <img src="/icon-search.png" class="inputImage" />
-            <input type="text" name="title" placeholder="Title" />
+            <input required type="text" name="title" placeholder="Title" />
             <div class="vertical-line"></div>
           </div>
 
           <div class="search-box">
             <img src="/icon-location.png" class="inputImage" />
-            <input type="text" name="location" placeholder="Location" />
+            <input
+              required
+              type="text"
+              name="location"
+              placeholder="Location"
+            />
             <div class="vertical-line"></div>
           </div>
 
           <div class="search-box">
             <img src="/icon-job-type.png" class="inputImage" />
-            <select name="type">
+            <select required="type">
               <option value="fulltime">Full Time</option>
               <option value="internship">Internship</option>
             </select>
@@ -56,7 +61,12 @@
 
           <div class="search-box">
             <img src="/icon-distance.png" class="inputImage" />
-            <input type="text" name="distance" placeholder="Distance(km)" />
+            <input
+              required
+              type="text"
+              name="distance"
+              placeholder="Distance(km)"
+            />
             <div class="vertical-line"></div>
           </div>
 
