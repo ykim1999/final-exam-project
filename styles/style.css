@@ -270,8 +270,11 @@ select {
     gap: 0.5rem;
 }
 
-.password-container {
+.password-container, .email-container {
     margin-top: 1rem;
+}
+
+.password-container {
     margin-bottom: 1rem;
 }
 

@@ -67,8 +67,6 @@ router.post("/signup", async (req, res) => {
       username: req.body.username,
       email: req.body.email,
       password: getHashedPassword(req.body.password, saltRounds),
-      university: req.body.university,
-      major: req.body.major,
     });
 
     req.session.user = req.body.username;
