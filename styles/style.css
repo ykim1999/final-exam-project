@@ -263,7 +263,7 @@ select {
 }
 
 .email-container, .password-container,
-.username-container, .university-container, .major-container {
+.username-container {
     display: flex;
     justify-content: center;
     flex-direction: column;
@@ -275,7 +275,7 @@ select {
     margin-bottom: 1rem;
 }
 
-#email, #password, #auth-button, #username, #university, #major {
+#email, #password, #auth-button, #username {
     width: 100%;
 }
 
