@@ -312,6 +312,7 @@ select {
 .profile-field-container {
     display: flex;
     flex-direction: column;
+    margin-top: 1rem;
 }
 
 .profile-field-container input {
@@ -319,4 +320,11 @@ select {
     width: 10rem;
     padding: 0.5rem;
     margin-top: 0.7rem;
+}
+
+#edit-button {
+    background-color: lightgray;
+    border-radius: 25px;
+    width: 10rem;
+    margin-top: 2rem;
 }

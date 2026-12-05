@@ -37,17 +37,46 @@
         </div>
 
         <div class="profile-container">
-          <form>
+          <form id="profile-form">
             <div class="personal-info">
               <h2>Personal Information</h2>
 
               <div class="profile-field-container">
                 <strong>Full Name</strong>
-                <input type="text" value="name" name="fullName" />
+                <input type="text" value="" name="fullName" />
+              </div>
+
+              <div class="profile-field-container">
+                <strong>Username</strong>
+                <input type="text" value="" name="username" />
+              </div>
+
+              <div class="profile-field-container">
+                <strong>Email</strong>
+                <input type="text" value="" name="email" />
               </div>
             </div>
 
-            <div class="educational-info"></div>
+            <div class="educational-info">
+              <h2>Educational Information</h2>
+
+              <div class="profile-field-container">
+                <strong>University</strong>
+                <input type="text" value="" name="university" />
+              </div>
+
+              <div class="profile-field-container">
+                <strong>Major</strong>
+                <input type="text" value="" name="major" />
+              </div>
+
+              <div class="profile-field-container">
+                <strong>Academic Year</strong>
+                <input type="text" value="" name="year" />
+              </div>
+            </div>
+
+            <input id="edit-button" type="submit" value="Save Changes" />
           </form>
         </div>
       </main>
