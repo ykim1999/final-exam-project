@@ -163,6 +163,32 @@ router.get("/profile", async (req, res) => {
   }
 });
 
+router.post("/profile", async (req, res) => {
+  try {
+    await mongoose.connect(uri);
+    const filter = { username: req.session.user };
+    const newValues = {
+      fullName: req.body.fullName,
+      username: req.body.username,
+      email: req.body.email,
+      university: req.body.university,
+      major: req.body.major,
+      year: req.body.year,
+    };
+    const update = { $set: newValues };
+
+    await User.updateOne(filter, update);
+
+    req.session.user = req.body.username; // change session id if change
+
+    res.redirect("/profile");
+  } catch (err) {
+    console.error(err);
+  } finally {
+    mongoose.disconnect();
+  }
+});
+
 const getHashedPassword = (password, saltRounds) => {
   const salt = bcrypt.genSaltSync(saltRounds);
   return bcrypt.hashSync(password, salt);
