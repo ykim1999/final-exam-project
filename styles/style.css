@@ -301,3 +301,10 @@ select {
 #error-message {
     color: red;
 }
+
+/* profile.ejs */
+.profile-container {
+    background-color: #DCDCDC;
+    border-radius: 25px;
+    padding: 1rem;
+}

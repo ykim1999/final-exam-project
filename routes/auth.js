@@ -136,6 +136,10 @@ router.get("/saved", (req, res) => {
   }
 });
 
+router.get("/profile", (req, res) => {
+  res.render("profile");
+});
+
 const getHashedPassword = (password, saltRounds) => {
   const salt = bcrypt.genSaltSync(saltRounds);
   return bcrypt.hashSync(password, salt);
