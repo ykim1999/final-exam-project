@@ -308,3 +308,15 @@ select {
     border-radius: 25px;
     padding: 1rem;
 }
+
+.profile-field-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-field-container input {
+    border: none;
+    width: 10rem;
+    padding: 0.5rem;
+    margin-top: 0.7rem;
+}
