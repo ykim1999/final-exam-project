@@ -37,23 +37,23 @@
         </div>
 
         <div class="profile-container">
-          <form id="profile-form">
+          <form id="profile-form" action="/profile" method="post">
             <div class="personal-info">
               <h2>Personal Information</h2>
 
               <div class="profile-field-container">
                 <strong>Full Name</strong>
-                <input type="text" value="" name="fullName" />
+                <input type="text" value="<%= fullName %>" name="fullName" />
               </div>
 
               <div class="profile-field-container">
                 <strong>Username</strong>
-                <input type="text" value="" name="username" />
+                <input type="text" value="<%= username %>" name="username" />
               </div>
 
               <div class="profile-field-container">
                 <strong>Email</strong>
-                <input type="text" value="" name="email" />
+                <input type="text" value="<%= email %>" name="email" />
               </div>
             </div>
 
@@ -62,17 +62,17 @@
 
               <div class="profile-field-container">
                 <strong>University</strong>
-                <input type="text" value="" name="university" />
+                <input type="text" value="<%= university %>" name="university" />
               </div>
 
               <div class="profile-field-container">
                 <strong>Major</strong>
-                <input type="text" value="" name="major" />
+                <input type="text" value="<%= major %>" name="major" />
               </div>
 
               <div class="profile-field-container">
                 <strong>Academic Year</strong>
-                <input type="text" value="" name="year" />
+                <input type="text" value="<%= year %>" name="year" />
               </div>
             </div>
 
