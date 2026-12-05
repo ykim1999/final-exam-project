@@ -137,25 +137,29 @@ router.get("/saved", (req, res) => {
 });
 
 router.get("/profile", async (req, res) => {
-  try {
-    await mongoose.connect(uri);
-    let filter = { username: req.session.user };
-    const user = await User.findOne(filter);
+  if (req.session.user) {
+    try {
+      await mongoose.connect(uri);
+      let filter = { username: req.session.user };
+      const user = await User.findOne(filter);
 
-    const variables = {
-      fullName: user.fullName ?? "",
-      userName: user.username,
-      email: user.email,
-      university: user.university ?? "",
-      major: user.major ?? "",
-      year: user.year ?? "",
-    };
+      const variables = {
+        fullName: user.fullName ?? "",
+        username: user.username,
+        email: user.email,
+        university: user.university ?? "",
+        major: user.major ?? "",
+        year: user.year ?? "",
+      };
 
-    res.render("profile", variables);
-  } catch (err) {
-    console.error(err);
-  } finally {
-    mongoose.disconnect();
+      res.render("profile", variables);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      mongoose.disconnect();
+    }
+  } else {
+    res.redirect("/login");
   }
 });
 
