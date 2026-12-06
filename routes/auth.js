@@ -189,6 +189,11 @@ router.post("/profile", async (req, res) => {
   }
 });
 
+router.post("/logout", (req, res) => {
+  req.session.destroy();
+  res.redirect("/login");
+})
+
 const getHashedPassword = (password, saltRounds) => {
   const salt = bcrypt.genSaltSync(saltRounds);
   return bcrypt.hashSync(password, salt);
