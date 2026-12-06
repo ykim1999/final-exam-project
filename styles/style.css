@@ -322,9 +322,18 @@ select {
     margin-top: 0.7rem;
 }
 
-#edit-button {
-    background-color: lightgray;
+#edit-button, #delete-button {
     border-radius: 25px;
     width: 10rem;
+}
+
+#edit-button {
+    background-color: lightgray;
     margin-top: 2rem;
+}
+
+#delete-button {
+    color: red;
+    border-color: red;
+    margin-top: 1rem;
 }
