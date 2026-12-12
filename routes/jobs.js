@@ -2,6 +2,10 @@ const express = require("express");
 const axios = require("axios");
 const router = express.Router();
 
+require("dotenv").config({
+  path: path.resolve(__dirname, "../credentials/.env"),
+});
+
 router.get("/", (req, res) => {
   if (req.session.user === undefined) {
     res.redirect("/login"); // If the user does not login, redirect to login page
@@ -62,8 +66,7 @@ router.get("/:id", async (req, res) => {
         `https://indeed12.p.rapidapi.com/job/${id}`,
         {
           headers: {
-            "x-rapidapi-key":
-              "6590d52e1dmsh293fafc79084957p14f453jsnbf5e80386a6b",
+            "x-rapidapi-key": process.env.API_KEY,
             "x-rapidapi-host": "indeed12.p.rapidapi.com",
           },
         }
