@@ -33,8 +33,7 @@ router.post("/", async (req, res) => {
           job_type: type,
         },
         headers: {
-          "x-rapidapi-key":
-            "6590d52e1dmsh293fafc79084957p14f453jsnbf5e80386a6b",
+          "x-rapidapi-key": process.env.API_KEY,
           "x-rapidapi-host": "indeed12.p.rapidapi.com",
         },
       }
@@ -89,6 +88,5 @@ router.get("/:id", async (req, res) => {
     }
   }
 });
-
 
 module.exports = router;
