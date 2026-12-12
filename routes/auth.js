@@ -9,9 +9,9 @@ const axios = require("axios");
 
 const saltRounds = 10;
 
-require("dotenv").config({
+/* require("dotenv").config({
   path: path.resolve(__dirname, "../credentials/.env"),
-});
+}); */
 
 const uri = process.env.MONGO_CONNECTION_STRING;
 const User = require("../model/User");

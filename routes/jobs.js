@@ -3,9 +3,9 @@ const axios = require("axios");
 const path = require("path");
 const router = express.Router();
 
-require("dotenv").config({
+/* require("dotenv").config({
   path: path.resolve(__dirname, "../credentials/.env"),
-});
+}); */
 
 router.get("/", (req, res) => {
   if (req.session.user === undefined) {
