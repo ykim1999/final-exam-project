@@ -65,9 +65,10 @@ router.post("/signup", async (req, res) => {
     await mongoose.connect(uri);
 
     const existedUserName = await User.findOne({ username: req.body.username });
+    const existedEmail = await User.findOne({ email: req.body.email });
 
-    if (existedUserName) {
-      throw new Error("Username already existed!!");
+    if (existedUserName || existedEmail) {
+      res.redirect("/signup");
     }
 
     await User.create({
