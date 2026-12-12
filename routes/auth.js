@@ -69,21 +69,21 @@ router.post("/signup", async (req, res) => {
 
     if (existedUserName || existedEmail) {
       res.redirect("/signup");
+    } else {
+      await User.create({
+        username: req.body.username,
+        email: req.body.email,
+        password: getHashedPassword(req.body.password, saltRounds),
+      });
+
+      req.session.user = req.body.username;
+      req.session.jobs = [];
+      req.session.savedJobs = [];
+
+      req.session.save();
+
+      res.redirect("/jobs");
     }
-
-    await User.create({
-      username: req.body.username,
-      email: req.body.email,
-      password: getHashedPassword(req.body.password, saltRounds),
-    });
-
-    req.session.user = req.body.username;
-    req.session.jobs = [];
-    req.session.savedJobs = [];
-
-    req.session.save();
-
-    res.redirect("/jobs");
   } catch (err) {
     console.error(err);
   } finally {
