@@ -31,7 +31,10 @@ router.post("/login", async (req, res) => {
     const user = await User.findOne(filter);
 
     // If invalid email address, password, or both
-    if (!user || !verifyPassword(req.body.password, user?.password)) {
+    if (
+      user == null ||
+      verifyPassword(req.body.password, user?.password) == false
+    ) {
       const variable = {
         errorMessage: "WRONG: Email Address or Password",
       };
