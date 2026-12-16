@@ -10,9 +10,9 @@ const app = express();
 const jobs = require("./routes/jobs");
 const auth = require("./routes/auth");
 
-/* require("dotenv").config({
-  path: path.resolve(__dirname, "../credentials/.env"),
-}); */
+// require("dotenv").config({
+//   path: path.resolve(__dirname, "../credentials/.env"),
+// });
 
 app.set("view engine", "ejs");
 app.set("views", path.resolve(__dirname, "templates"));

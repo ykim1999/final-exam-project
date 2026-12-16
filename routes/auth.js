@@ -9,9 +9,9 @@ const axios = require("axios");
 
 const saltRounds = 10;
 
-/* require("dotenv").config({
-  path: path.resolve(__dirname, "../credentials/.env"),
-}); */
+// require("dotenv").config({
+//   path: path.resolve(__dirname, "../credentials/.env"),
+// });
 
 const uri = process.env.MONGO_CONNECTION_STRING;
 const User = require("../model/User");
@@ -31,7 +31,7 @@ router.post("/login", async (req, res) => {
     const user = await User.findOne(filter);
 
     // If invalid email address, password, or both
-    if (!user && !verifyPassword(req.body.password, user?.password)) {
+    if (!user || !verifyPassword(req.body.password, user?.password)) {
       const variable = {
         errorMessage: "WRONG: Email Address or Password",
       };
